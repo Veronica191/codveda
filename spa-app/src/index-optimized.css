@@ -1,0 +1,464 @@
+/* ===== Performance & Optimization ===== */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  /* Performance optimizations */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Smooth transitions throughout app */
+  --transition-fast: 0.2s ease-in-out;
+  --transition-normal: 0.3s ease-in-out;
+  --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Links & Navigation ===== */
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: none;
+  transition: color var(--transition-fast), text-decoration var(--transition-fast);
+  will-change: color;
+  position: relative;
+}
+
+a:hover {
+  color: #535bf2;
+  text-decoration: underline;
+}
+
+a:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+/* ===== Body & Layout ===== */
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* ===== Typography ===== */
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  transition: color var(--transition-normal);
+}
+
+h2, h3, h4, h5, h6 {
+  transition: color var(--transition-normal);
+}
+
+/* ===== Buttons ===== */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  will-change: border-color, background-color;
+  position: relative;
+}
+
+button:hover {
+  border-color: #646cff;
+  background-color: #2a2a2a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(100, 108, 255, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(100, 108, 255, 0.2);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== Navigation Bar ===== */
+.nav {
+  padding: 15px 20px;
+  background: #f4f4f4;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color var(--transition-normal), box-shadow var(--transition-normal);
+  gap: 20px;
+}
+
+.nav a {
+  margin: 0;
+  color: black;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #646cff;
+  transition: width var(--transition-fast);
+}
+
+.nav a:hover {
+  background-color: rgba(100, 108, 255, 0.1);
+  color: #646cff;
+  text-decoration: none;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.nav a.active {
+  color: #646cff;
+  background-color: rgba(100, 108, 255, 0.15);
+}
+
+.nav a.active::after {
+  width: 100%;
+}
+
+/* ===== Page Content ===== */
+.page {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  animation: pageEnter var(--transition-smooth);
+  transition: opacity var(--transition-normal);
+}
+
+/* Smooth page entry animation */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* ===== Root Container ===== */
+#root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  transition: background-color var(--transition-normal);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ===== Username Display ===== */
+.username-display {
+  margin-left: auto;
+  font-size: 1.2em;
+  color: #646cff;
+  font-weight: 500;
+  padding: 8px 15px;
+  border-radius: 4px;
+  background: rgba(100, 108, 255, 0.1);
+  transition: all var(--transition-fast);
+  will-change: background-color, color;
+}
+
+.username-display:hover {
+  background: rgba(100, 108, 255, 0.2);
+  color: #535bf2;
+}
+
+/* ===== Form Elements ===== */
+input,
+textarea,
+select {
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+  will-change: border-color, box-shadow;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #646cff;
+  box-shadow: 0 0 0 3px rgba(100, 108, 255, 0.1);
+}
+
+/* ===== Smooth Scrolling ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Optimize scrolling performance */
+.scroll-smooth {
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== Loading & Transition States ===== */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.fade-enter {
+  animation: fadeIn var(--transition-normal);
+}
+
+.fade-exit {
+  animation: fadeOut var(--transition-normal);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ===== Slide Transitions ===== */
+.slide-enter {
+  animation: slideIn var(--transition-smooth);
+}
+
+.slide-exit {
+  animation: slideOut var(--transition-smooth);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+/* ===== Responsiveness ===== */
+@media (max-width: 768px) {
+  .nav {
+    padding: 12px 15px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .nav a {
+    padding: 6px 10px;
+    font-size: 0.95em;
+  }
+
+  .page {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+
+  .username-display {
+    font-size: 1em;
+    padding: 6px 10px;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    padding: 10px;
+    gap: 5px;
+  }
+
+  .nav a {
+    padding: 5px 8px;
+    font-size: 0.9em;
+  }
+
+  .page {
+    padding: 10px;
+    min-height: calc(100vh - 60px);
+  }
+
+  .username-display {
+    font-size: 0.95em;
+    padding: 5px 8px;
+  }
+
+  button {
+    padding: 0.5em 1em;
+    font-size: 0.9em;
+  }
+}
+
+/* ===== Prefers Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Dark Mode ===== */
+@media (prefers-color-scheme: dark) {
+  .nav {
+    background: #1a1a1a;
+    color: rgba(255, 255, 255, 0.87);
+  }
+
+  .nav a {
+    color: rgba(255, 255, 255, 0.87);
+  }
+
+  .nav a:hover {
+    color: #646cff;
+  }
+
+  .username-display {
+    color: #646cff;
+  }
+}
+
+/* ===== Light Mode ===== */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+
+  a {
+    color: #646cff;
+  }
+
+  a:hover {
+    color: #747bff;
+  }
+
+  button {
+    background-color: #f9f9f9;
+    color: #213547;
+  }
+
+  button:hover {
+    background-color: #e8e8e8;
+  }
+
+  .nav {
+    background: #f4f4f4;
+    color: #213547;
+  }
+
+  .nav a {
+    color: #213547;
+  }
+
+  .nav a:hover,
+  .nav a.active {
+    color: #646cff;
+  }
+}
+
+/* ===== Performance: GPU Acceleration ===== */
+.page,
+.nav a,
+button,
+a {
+  will-change: auto;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Optimization for navigation transitions */
+.route-transition {
+  transition: all var(--transition-smooth);
+}
+
+/* Prevent layout shift during transitions */
+.navigation-stable {
+  width: 100%;
+  height: auto;
+  position: relative;
+}
